@@ -1,23 +1,64 @@
+
 import { useState } from "react";
 import Register from "./features/auth/Register";
 import Login from "./features/auth/Login";
 import PostFeed from "./features/posts/PostFeed";
 import "./App.css";
 
+const AUTH_STORAGE_KEY = "cooksetu_auth";
+
+function getStoredAuth() {
+  try {
+    const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY);
+
+    if (!storedAuth) {
+      return { user: null, token: null };
+    }
+
+    const authData = JSON.parse(storedAuth);
+
+    if (!authData.user || !authData.token) {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      return { user: null, token: null };
+    }
+
+    return authData;
+  } catch {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    return { user: null, token: null };
+  }
+}
+
 function App() {
   const [page, setPage] = useState("feed");
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+
+  const [auth, setAuth] = useState(getStoredAuth);
+
+  const { user, token } = auth;
 
   const handleLogin = (data) => {
-    setUser(data.user);
-    setToken(data.token);
+    const authData = {
+      user: data.user,
+      token: data.token,
+    };
+
+    localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify(authData)
+    );
+
+    setAuth(authData);
     setPage("feed");
   };
 
   const handleLogout = () => {
-    setUser(null);
-    setToken(null);
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+
+    setAuth({
+      user: null,
+      token: null,
+    });
+
     setPage("feed");
   };
 
