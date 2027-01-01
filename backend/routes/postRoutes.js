@@ -26,7 +26,9 @@ router.get("/", async (req, res) => {
       filter.area = new RegExp(`^${area.trim()}$`, "i");
     }
 
-    const posts = await Post.find(filter).sort({ createdAt: -1 });
+    const posts = await Post.find(filter)
+      .populate("createdBy", "name role")
+      .sort({ createdAt: -1 });
 
     return res.status(200).json({
       success: true,
