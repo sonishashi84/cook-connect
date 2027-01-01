@@ -23,7 +23,7 @@ function getStoredAuth() {
     }
 
     return authData;
-  } catch {
+  } catch (error) {
     localStorage.removeItem(AUTH_STORAGE_KEY);
     return { user: null, token: null };
   }
