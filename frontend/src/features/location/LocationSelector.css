@@ -90,3 +90,46 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+.location-selector-detect {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #1769aa;
+  border-radius: 6px;
+  background: #fff;
+  color: #1769aa;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.location-selector-detect:hover {
+  background: #f0f5fa;
+}
+
+.location-selector-detect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.location-selector-divider {
+  margin: 18px 0;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+
+.location-selector-error {
+  margin-top: 10px;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.location-selector-privacy {
+  display: block;
+  margin-top: 8px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
