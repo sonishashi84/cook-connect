@@ -49,6 +49,7 @@ function PostFeed({ user, token, onLogin, onRegister, onLogout }) {
         }
 
         setCommentsByPost({});
+        console.log('data.posts', data.posts)
         setPosts(data.posts);
       } catch (err) {
         setError(

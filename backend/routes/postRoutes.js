@@ -29,6 +29,7 @@ router.get("/", async (req, res) => {
     const posts = await Post.find(filter)
       .populate("createdBy", "name role")
       .sort({ createdAt: -1 });
+      console.log('posts with user name', posts)
 
     return res.status(200).json({
       success: true,
