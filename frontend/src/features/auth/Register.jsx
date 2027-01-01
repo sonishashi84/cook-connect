@@ -47,7 +47,7 @@ function Register({ onShowLogin, onShowFeed }) {
         throw new Error(data.message || "Registration failed");
       }
 
-      setMessage(data.message);
+      setMessage(data.message || "Registration successful!");
 
       setFormData({
         name: "",
@@ -56,6 +56,12 @@ function Register({ onShowLogin, onShowFeed }) {
         password: "",
         role: "CUSTOMER",
       });
+
+      // Redirect to Login after displaying success message
+      setTimeout(() => {
+        onShowLogin();
+      }, 2500);
+
     } catch (err) {
       setError(
         err.message === "Failed to fetch"
