@@ -4,7 +4,12 @@ import CreatePost from "./CreatePost";
 
 const API_URL = `${import.meta.env.VITE_API_URL}/api/posts`;
 
-function PostFeed({ user, token, onLogin, onRegister, onLogout }) {
+function PostFeed({ user,
+  token,
+  location,
+  onLogin,
+  onRegister,
+  onLogout, }) {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -14,11 +19,17 @@ function PostFeed({ user, token, onLogin, onRegister, onLogout }) {
   const [submittingPostId, setSubmittingPostId] = useState(null);
   const [deletingPostId, setDeletingPostId] = useState(null);
   const [deleteError, setDeleteError] = useState("");
-  const [cityInput, setCityInput] = useState("");
-  const [areaInput, setAreaInput] = useState("");
+  const [cityInput, setCityInput] = useState(
+    location?.city || ""
+  );
+
+  const [areaInput, setAreaInput] = useState(
+    location?.area || ""
+  );
+
   const [activeFilters, setActiveFilters] = useState({
-    city: "",
-    area: "",
+    city: location?.city || "",
+    area: location?.area || "",
   });
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -244,9 +255,13 @@ function PostFeed({ user, token, onLogin, onRegister, onLogout }) {
   };
 
   const handleClearFilters = () => {
-    setCityInput("");
+    setCityInput(location.city);
     setAreaInput("");
-    setActiveFilters({ city: "", area: "" });
+
+    setActiveFilters({
+      city: location.city,
+      area: "",
+    });
   };
 
   return (

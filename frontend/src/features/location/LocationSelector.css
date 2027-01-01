@@ -1,0 +1,92 @@
+.location-selector-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background: #f5f6f8;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.location-selector-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid #e0e4e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+}
+
+.location-selector-card h1 {
+  margin: 0 0 24px;
+  color: #1769aa;
+  font-size: 24px;
+  text-align: center;
+}
+
+.location-selector-card h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  text-align: center;
+}
+
+.location-selector-card p {
+  margin: 0 0 24px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.location-selector-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.location-selector-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.location-selector-field select {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #d5d9de;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 14px;
+}
+
+.location-selector-field select:focus {
+  outline: none;
+  border-color: #1769aa;
+}
+
+.location-selector-submit {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #1769aa;
+  border-radius: 6px;
+  background: #1769aa;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.location-selector-submit:hover {
+  background: #12588f;
+}
+
+.location-selector-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
